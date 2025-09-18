@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheriyans Website</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    width: 100%;
+    height: 100%;
+}
+body{
+    background-color: #000;
+    color: #fff;
+    font-family: sans-serif;
+}
+main{
+    width: 100%;
+}
+#csr{
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    mix-blend-mode:difference;
+    transition: 0.2s ease-out;
+    background-color: #fff;
+    border-radius: 50%;
+}
+header{
+    position:fixed;
+    top: 0;
+    left: 0;
+    height: 70px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    z-index: 999;
+    background-color: #fff;
+    padding: 5px 30px;
+}
+#logo img{
+    width: 50px;
+}
+nav{
+    display: flex;
+    gap: 60px;
+    padding: 60px;
+}
+nav a{
+    text-decoration: none;
+    color: #c978ff;
+}
+.menu{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+.menu span{
+    width: 25px;
+    height: 2px;
+    margin: 4px;
+    background: #000;
+    transition: 0.3s;
+}
+span{
+    color: #ac2fff;
+}
+@media(max-width:900px) {
+    nav{
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 50%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        z-index: 999;
+        background-color: #fff;
+    }
+    nav.show{
+        right: 0;
+    }
+    .menu{
+        display: flex;
+    }
+}
+.menu.active span:nth-child(1){
+    transform: translateY(10px) rotate(-45deg);
+}
+.menu.active span:nth-child(2){
+    opacity: 0;
+}
+.menu.active span:nth-child(3){
+    transform: translateY(-10px) rotate(45deg);
+}
+section{
+    width: 100%;
+    min-height: 100vh;
+    text-align: center;
+    padding: 60px 18px;
+}
+section h1,h2{
+    font-size: 3rem;
+    margin: 50px 20px;
+}
+#home video{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+#home h1{
+    margin-top: 100px;
+    font-size: 7vw;
+    color: #000;
+}
+#home p{
+    margin: 50px auto;
+    max-width: 200px;
+    font-size: 20px;
+    color: #000;
+}
+#home a{
+    text-decoration: none;
+    color: #6900af;
+    border-bottom: 2px solid black;
+}
+.grid2{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+}
+.grid2 p{
+    text-align: center;
+    font-size: 18px;
+}
+.grid2 img,.grid2 video {
+    width: 100%;
+    border-radius: 8px;
+}
+.shop{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+.card{
+    background-color: #fff;
+    color: #000;
+    padding: 14px;
+    border-radius: 6px;
+    text-align: center;
+    transition: 0.7s;
+}
+.card:hover{
+    transform: scale(1.05);
+}
+.card img{
+    width: 100%;
+    height: 250px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin-bottom: 18px;
+}
+.card button{
+    background-color:#c978ff;
+    border-radius: 20px;
+    margin-top: 20px;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: #000;
+}
+.card a{
+    text-decoration: none;
+    color: #000;
+}
+.para{
+    margin: 40px 100px;
+    line-height: 40px;
+    word-spacing: 5px;
+}
+.cpara{
+    text-transform: uppercase;
+    margin: 50px 100px;
+}
+@media (max-width:900px) {
+    .grid2{
+        grid-template-columns: 1fr;
+    }
+    .grid2 video{
+        order: -1;
+    }
+    #csr{
+        display: none;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <main>
+        <div id="csr"></div>
+        <header>
+            <div id="logo"><img src="imgs/Apple-logo1.jpg" alt=""></div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#products">Work</a>
+                <a href="#shop">shop</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="menu"><span></span><span></span><span></span></div>
+        </header>
+
+        <section id="home">
+            <video autoplay loop muted src="videos/wwdc2025-365_hd.mp4"></video>
+        </section>
+
+        <section id="products"> 
+            <h2>Our Products</h2>
+            <div class="shop">
+                <div class="card"> <img src="imgs/iPhone13.jpg" alt="wd"> <h3><a href="#shop">iPhone 14</a></h3></div>
+                <div class="card"> <img src="imgs/apple_macbook_pro.jpg" alt="wd"> <h3><a href="#shop">MacBook Pro</a></h3> </div>
+                <div class="card"> <img src="imgs/Ipad-pro-products.png" alt="wd"> <h3><a href="#shop">iPad Pro</a></h3>  </div>
+            </div>
+        </section>
+
+        <section id="shop">
+            <h2>shop</h2>
+            <div class="shop">
+                <div class="card"> <img src="imgs/IPhone013.jpg" alt="wd"> <h3>iPhone 13</h3> <p>$2999</p> <button class="buy">BUY</button> </div>
+                <div class="card"> <img src="imgs/iPhone14.webp" alt="wd"> <h3>iPhone 14</h3> <p>$3999</p> <button class="buy">BUY</button> </div>
+                <div class="card"> <img src="imgs/apple-macbook-pro-15-inch-2017_57va.jpg" alt="wd"> <h3>MacBook Pro</h3> <p>$4999</p> <button class="buy">BUY</button> </div>
+                <div class="card"> <img src="imgs/iPad-Pro.jpg" alt="wd"> <h3>iPad Pro</h3> <p>$1999</p> <button class="buy">BUY</button> </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About</h2>
+            <div class="grid2">
+                <p class="para">Apple is a trust that inspire us to create new products for our users in oerder to help them.</p>
+                <img src="imgs/Iphone-14-Pro-Max.jpg" alt="">
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p class="cpara"><span>Phone:</span> &nbsp;&nbsp;&nbsp;&nbsp; +91 9228227226</p>
+            <p class="cpara"><span>Email:</span> &nbsp;&nbsp;&nbsp;&nbsp; Apple@gmail.com</p>
+            <p class="cpara"><span>Branch Address:</span> &nbsp;&nbsp;&nbsp;&nbsp; Road No-123,Galaxy Home,<br>Kadma,Jamshedpur</p>
+        </section>
+    </main>
+
+    <script>
+        const menu = document.querySelector(".menu")
+const nav = document.querySelector("header nav")
+menu.onclick = () => {
+    menu.classList.toggle("active")
+    nav.classList.toggle("show")
+}
+//Buy Button
+document.querySelectorAll(".buy").forEach(b => {
+    b.onclick = () => {alert("Purchased Successfully!")}
+})
+//Cursor
+const main = document.querySelector("main")
+const c = document.querySelector("#csr")
+main.addEventListener("mousemove",e=>{
+    c.style.top = e.pageY + "px"
+    c.style.left = e.pageX + "px"
+})
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+<!--
+
+iPhone13 - https://www.simplymac.com/wp-content/uploads/1iv9csmrxbk.jpg
+iPhone14 - https://www.gizmochina.com/wp-content/uploads/2022/09/Iphone-14-Pro-Max-iPhone-14-Pro.jpg
+IPhone14-black - https://www.digitaltrends.com/wp-content/uploads/2022/09/iPhone-14-Pro-Deep-Purple-Back.jpg?fit=3000%2C2000&p=1
+iPhone14-About -  https://cdn.homeshopping.pk/product_images/l/956/Apple-iPhone-14-Pro-iPhone-14-Pro-Max-hero-220907.jpg.news_app_ed__67879_zoom.jpg
+iPhone013 - https://yemenivoice.com/wp-content/uploads/2022/04/The-iPhone-13-and-iPhone-13-Pro-now-in-stunning-green-finishes.jpg
+MacBook-Air - https://wallpapers.com/images/hd/macbook-air-sleek-t8tzxnf5gjt4861b.jpg
+MacBook-Pro - https://sm.pcmag.com/pcmag_au/gallery/a/apple-macb/apple-macbook-pro-15-inch-2017_57va.jpg
+iPad-Pro - https://static.turbosquid.com/Preview/2020/03/26__16_59_42/iPad_Pro_11inch_2020_Gray_02.jpg4092EF7F-BCB6-42E7-AC92-C10BCDD91FA4Zoom.jpg
+iPad-Pro-Product - https://cdn.wccftech.com/wp-content/uploads/2015/09/Apple-iPad-Pro.png
+MacBook-Air - https://images.expertreviews.co.uk/wp-content/uploads/2023/02/apple_macbook_pro_16in_m2_pro_2023_review_10.jpg
+Apple LOGO - https://cdn.wccftech.com/wp-content/uploads/2013/09/Apple-logo1.jpg
+
+-->
+
